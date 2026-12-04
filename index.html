@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ember of Ysmeir: a sprite JRPG</title>
+<meta name="description" content="The world is built on the bones of dead gods. Someone is trying to wake one up. A sprite JRPG with modern quality of life. Play the Windows and Mac demo.">
+<meta property="og:title" content="The Ember of Ysmeir">
+<meta property="og:description" content="A sweeping, sincere sprite JRPG. Play the demo for Windows and Mac.">
+<meta property="og:image" content="img/03_wing_cliffs.png">
+<style>
+:root{--bg:#0b1220;--bg2:#101a2e;--card:#14213a;--ink:#e8ecf4;--mute:#9aa8c4;--ember:#ff8a3d;--ember2:#ffc46b;--sea:#4fd1c5;--line:#233254}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+a{color:var(--ember2)}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:52px;font:600 14px system-ui,sans-serif}
+nav b{color:var(--ember);letter-spacing:.06em;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:var(--ink)}
+.hero{position:relative;min-height:78vh;display:grid;align-items:end;background:#000 url(img/03_wing_cliffs.png) center/cover;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.15) 0%,rgba(11,18,32,.55) 55%,var(--bg) 100%)}
+.hero .wrap{width:100%;position:relative;z-index:1;padding-bottom:56px}
+.eyebrow{font:700 13px system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ember2)}
+h1{font-size:clamp(40px,7vw,78px);line-height:1.02;margin:.15em 0 .25em;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.tag{font-size:clamp(18px,2.4vw,24px);max-width:640px;color:#d6deee;font-style:italic;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:8px;font:700 15px system-ui,sans-serif;text-decoration:none;border:1px solid var(--ember);color:#1a0e04;background:linear-gradient(180deg,var(--ember2),var(--ember))}
+.btn.alt{background:transparent;color:var(--ink);border-color:#47587f}
+.btn:hover{filter:brightness(1.1)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+h2{font-size:34px;margin:0 0 8px}
+h2+p.lead{color:var(--mute);margin:0 0 32px;max-width:700px}
+h3{margin:0 0 6px;font:700 17px system-ui,sans-serif;color:var(--ember2)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.card p{margin:0;color:#c3cde2;font-size:15.5px;line-height:1.55}
+.pull{border-left:3px solid var(--ember);padding:4px 0 4px 20px;margin:28px 0;font-size:22px;font-style:italic;color:#f1e6d6;max-width:760px}
+.pull small{display:block;font:14px system-ui,sans-serif;color:var(--mute);font-style:normal;margin-top:6px}
+.cast{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}
+.cast div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;color:#c3cde2}
+.cast b{color:var(--ink);font-family:system-ui,sans-serif}
+.chapters{display:grid;gap:12px;margin-top:14px}
+.ch{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.ch .n{font:700 13px system-ui,sans-serif;letter-spacing:.08em;color:var(--sea);text-transform:uppercase}
+.ch .n span{display:block;color:var(--mute);font-weight:600;letter-spacing:0;text-transform:none;margin-top:2px}
+.ch p{margin:0;font-size:15.5px;color:#c3cde2;line-height:1.55}
+.ch.soon{opacity:.62}.ch.soon .n{color:var(--mute)}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.shots figure{margin:0;cursor:zoom-in;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .15s}
+.shots figure:hover{transform:translateY(-3px);border-color:var(--ember)}
+.shots figcaption{padding:10px 14px 12px;font:14px/1.4 system-ui,sans-serif;color:var(--mute)}
+.shots figcaption b{color:var(--ink);display:block}
+.dl{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.dl .card{text-align:center;padding:28px 22px}
+.dl .card h3{font-size:20px;color:var(--ink)}
+.dl .card p{margin:6px 0 18px}
+.fine{font:14px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}
+.fine li{margin-bottom:6px}
+kbd{background:#1c2c4d;border:1px solid #33487a;border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13px system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font:15px/1.5 system-ui,sans-serif}
+td,th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td:first-child{color:var(--ember2);white-space:nowrap;font-weight:600}
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font:14px system-ui,sans-serif}
+#lb{position:fixed;inset:0;background:rgba(5,9,18,.94);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px;flex-direction:column;gap:12px}
+#lb.on{display:flex}#lb img{max-height:86vh;border:1px solid var(--line);border-radius:6px}
+#lb p{margin:0;color:var(--mute);font:15px system-ui,sans-serif}
+@media(max-width:640px){.ch{grid-template-columns:1fr;gap:4px}nav a:not(.keep){display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>THE EMBER OF YSMEIR</b><a href="#story">Story</a><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#roadmap">Roadmap</a><a class="keep" href="#download">Demo</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A sprite JRPG</div>
+    <h1>The Ember<br>of Ysmeir</h1>
+    <p class="tag">The world is built on the bones of dead gods. Someone is trying to wake one up.</p>
+    <div class="btns">
+      <a class="btn" href="#download">Download the demo</a>
+      <a class="btn alt" href="#story">Read the story</a>
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap">
+    <h2>The story</h2>
+    <p class="lead">A sweeping, sincere fantasy in the spirit of the late-PlayStation dragon-blood RPGs, built around a lighthouse, a girl who can hear the stones, and a choice nobody should have to make.</p>
+
+    <p>At the tip of the drowned wing of Ysmeir stands a lighthouse. In it lives <b>Kes</b>, eighteen, raised by the deadpan keeper <b>Hollin</b>, who hears things nobody else can: the stones sing, and lately they are louder.</p>
+    <p>One dusk an Ossuarch lightship, a vessel made of bones, comes to <i>collect an asset</i>. Hollin holds the road so Kes can run. The village burns behind her. What follows is a journey across a coast, a desert and a floating glass city, with a doctor who "doesn't know", a deserter in Concord armour, and a courier who crashes on arrival. Kes learns that the world rests on seven living dragons, that the state she grew up under has spent a thousand years killing them, and that she was made to help finish the job.</p>
+
+    <blockquote class="pull">“It's the distinction between a lighthouse and a very tall candle.”<small>Hollin, in the lamp room</small></blockquote>
+
+    <div class="cast">
+      <div><b>Kes</b>: hears the stones sing and carries a dragon's fragment. Understated, stubborn.</div>
+      <div><b>Hollin</b>: the lighthouse keeper who raised her. He promised her mother.</div>
+      <div><b>Dr. Ellis</b>: Gullhaven's doctor, a former Concord researcher with a past she won't name.</div>
+      <div><b>Oriel</b>: a Concord officer who turns on his order. Formal, honest, learning to choose.</div>
+      <div><b>Pip</b>: gullkin courier with a glider. Always lands. Always aggressively.</div>
+      <div><b>Sava</b>: Ribwall caravan guard searching for her taken brother. Blunt.</div>
+    </div>
+
+    <h3 style="margin-top:44px">Chapters</h3>
+    <div class="chapters">
+      <div class="ch"><div class="n">Prologue<span>In the demo</span></div><p><b>The Lighthouse at the End of the Wing.</b> Run Hollin's errand, climb the spiral stair to the lamp room, and flee across the Saltmarsh to the flooded Drowned Shrine, where Kes's blood wakes and Gullhaven burns.</p></div>
+      <div class="ch"><div class="n">Chapter 1<span>In the demo</span></div><p><b>Salt and Iron.</b> The Wing Cliffs road, the free port of Brinemarket, and a smuggler's price for passage: clear his cargo from a beached Vein-hauler where something has grown in the dark.</p></div>
+      <div class="ch"><div class="n">Chapter 2<span>In the demo</span></div><p><b>The Ribwall Caravan.</b> A skiff crossing, a sea that leaves, the bone-ship <i>Pale Tithe</i> on the sand, a Concord Prefect at the landing, a desert well gone bad, and one night inside the Ascension camp.</p></div>
+      <div class="ch"><div class="n">Chapter 3<span>In the demo</span></div><p><b>City of Glass Rain.</b> Ride a rain tube up into Leth, a glass city where it rains upward and the reactor leaks. Side stories about glass-selling children, leaking conduits and a letter that never arrived.</p></div>
+      <div class="ch soon"><div class="n">Chapters 4–12<span>In development</span></div><p>An orchard that drinks from the Vein, a prince who walks away from a crown, a silent monastery, a war of three flags, and the seven dragons below the world. Three endings, one of which asks Kes to refuse the choice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="wrap">
+    <h2>Features</h2>
+    <p class="lead">A classic party RPG that respects your time. Quality-of-life options are part of the design, not patched in later.</p>
+    <div class="grid">
+      <div class="card"><h3>Encounters: Off / Low / Normal / High</h3><p>Turn random battles off entirely. Story and boss fights always happen, and every boss is balanced to be beatable with encounters off by collecting the chests along the way.</p></div>
+      <div class="card"><h3>Auto-battle</h3><p>Hand any normal fight to the AI. It heals the weak, uses area skills on groups and focuses the weakest foe. Press Cancel to take control back. Bosses lock it out.</p></div>
+      <div class="card"><h3>Battle speed 1× / 2× / 3×</h3><p>Turn-based combat that moves as fast as you want, with sounds and spell effects timed to the animation at any speed.</p></div>
+      <div class="card"><h3>Fast travel &amp; saving</h3><p>Waystones heal your party and save your game, and attune fast travel between them. Save at inns, dungeon save points and on the world map. Saves carry forward between builds.</p></div>
+      <div class="card"><h3>Quest log</h3><p>Every area has a main path plus side quests that send you somewhere: find, fetch, hunt, explore, solve. The log tells you what to do next.</p></div>
+      <div class="card"><h3>Dungeons with real puzzles</h3><p>Push bone carts onto seals, set pressure valves, drain flooded floors, ring bells in order, silence a lure. When you get a puzzle wrong, the stones whisper the answer as a riddle instead of a hint line.</p></div>
+      <div class="card"><h3>Bosses with a plan</h3><p>Multi-stage fights: the Marrow Revenant, the Vein-Gorged Eel, the Tithe-Maw that builds power you can see, the Rootling, the Glass Warden.</p></div>
+      <div class="card"><h3>Party &amp; equipment</h3><p>Swap members between active and reserve, buy and equip weapons, armour and charms from shops in every town, and watch level-ups unlock new skills.</p></div>
+      <div class="card"><h3>Stealth &amp; infiltration</h3><p>Sneak into a Concord camp at night through 18 patrols with real sight lines. The route is checked by the build, so a clean way in always exists.</p></div>
+      <div class="card"><h3>Towns you can walk into</h3><p>Enterable houses, inns, tents and a lighthouse, a world map between regions, and followers who trail the leader on the field.</p></div>
+      <div class="card"><h3>Battle sound</h3><p>Every hero has their own battle voice. Weapons clang, spells sound by element, enemies chitter, growl and rattle, and the music changes when a well runs clean.</p></div>
+      <div class="card"><h3>Pre-rendered look</h3><p>Characters and enemies are small 3D models rendered to sprites the way late-90s RPGs did it. Painted 32×32 tiles blend terrains, animate water and rain, and put canopies over your head.</p></div>
+    </div>
+
+    <h3 style="margin-top:48px">The engine: Spritemare</h3>
+    <p style="max-width:760px">The game runs on <b>Spritemare</b>, an engine built to make games for the <b>Sega Dreamcast</b> and <b>PlayStation 3</b>, with a fast desktop build for development and for the demos here. The whole game is plain, diff-friendly data that a command-line tool checks and builds in seconds.</p>
+    <div class="grid" style="margin-top:20px">
+      <div class="card"><h3>Data-driven</h3><p>Scenes, entities and flags live in JSON. Items, enemies, skills, party and encounters are tables. Maps are ASCII art. Cutscenes and dialogue are written like screenplays in a small scripting language that compiles to bytecode.</p></div>
+      <div class="card"><h3>Small, portable C99</h3><p>A genre-neutral core (scenes, scripting VM, tilemaps, UI) sits on a thin hardware layer for graphics, audio, input, storage and memory. Game code uses fixed memory arenas, with no heap allocation after startup.</p></div>
+      <div class="card"><h3>Kits for genres</h3><p>Genre systems plug in as kits. This game uses the JRPG kit: turn-based battles, party and levels, menus, shops, equipment, encounters and saves. Another sample game uses the same core to make a 3D arcade shooter.</p></div>
+      <div class="card"><h3>Cook, then play</h3><p>A cook step validates everything, turns art and sound into console-native packs, and enforces hardware budgets (16 MB RAM, 4 MB textures, 2 MB sound RAM on Dreamcast) before the game can build.</p></div>
+      <div class="card"><h3>Built to be tested</h3><p>A headless, deterministic simulator replays scripted button presses and checks the resulting flags, items, scene and screen. More than 160 such tests cover bosses, puzzles, quests and screen checks, and run against both console profiles.</p></div>
+      <div class="card"><h3>Many targets</h3><p>One content pipeline feeds desktop (SDL2 on Windows, macOS and Linux), Dreamcast (KallistiOS) and PS3 (PSL1GHT) backends, and the packager makes the zips you download below.</p></div>
+    </div>
+    <table style="margin-top:24px">
+      <tr><td>Resolution</td><td>640×360 virtual screen, scaled up cleanly. 48×64 field sprites, battle bosses up to 224×192.</td></tr>
+      <tr><td>Platforms</td><td>Desktop today. Content is budgeted for <b>PS3</b> and <b>Dreamcast</b>, and every scene is checked against both profiles.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="lead">Captured from the game itself. Click to enlarge.</p>
+    <div class="shots" id="shots">
+      <figure><img loading="lazy" src="img/01_gullhaven_lighthouse.png" alt=""><figcaption><b>Prologue</b>The lighthouse at the end of the wing</figcaption></figure>
+      <figure><img loading="lazy" src="img/02_gullhaven_village.png" alt=""><figcaption><b>Gullhaven</b>The village, with Dr. Ellis outside her clinic</figcaption></figure>
+      <figure><img loading="lazy" src="img/03_wing_cliffs.png" alt=""><figcaption><b>The Wing Cliffs</b>Blended, animated terrain</figcaption></figure>
+      <figure><img loading="lazy" src="img/04_drowned_shrine.png" alt=""><figcaption><b>The Drowned Shrine</b>Four floors down to the boss</figcaption></figure>
+      <figure><img loading="lazy" src="img/05_boss_marrow_revenant.png" alt=""><figcaption><b>Boss: the Marrow Revenant</b>Auto-battle is locked out</figcaption></figure>
+      <figure><img loading="lazy" src="img/06_auto_battle.png" alt=""><figcaption><b>Auto-battle</b>Against regular enemies</figcaption></figure>
+      <figure><img loading="lazy" src="img/07_brinemarket.png" alt=""><figcaption><b>Brinemarket</b>The free port</figcaption></figure>
+      <figure><img loading="lazy" src="img/08_shop.png" alt=""><figcaption><b>Hesk's Provisions</b>Buy and sell</figcaption></figure>
+      <figure><img loading="lazy" src="img/09_haulers_hold.png" alt=""><figcaption><b>The Hauler's Hold</b>Inside the beached Vein-hauler</figcaption></figure>
+      <figure><img loading="lazy" src="img/10_boss_vein_gorged_eel.png" alt=""><figcaption><b>Boss: the Vein-Gorged Eel</b>With the full party</figcaption></figure>
+      <figure><img loading="lazy" src="img/11_reliquary_carts.png" alt=""><figcaption><b>Shrine, floor B2</b>Push the bone carts onto the seals</figcaption></figure>
+      <figure><img loading="lazy" src="img/12_pump_deck_valves.png" alt=""><figcaption><b>Hold, deck 2</b>Valves A, B, C and the pressure board</figcaption></figure>
+      <figure><img loading="lazy" src="img/13_mudlark_deck.png" alt=""><figcaption><b>Chapter 2</b>On the deck of the <i>Mudlark</i></figcaption></figure>
+      <figure><img loading="lazy" src="img/14_pale_tithe_wreck.png" alt=""><figcaption><b>The Pale Tithe</b>A bone-ship beached on the dry seabed</figcaption></figure>
+      <figure><img loading="lazy" src="img/15_ribwall.png" alt=""><figcaption><b>The Ribwall</b>Caravan tents on the desert coast</figcaption></figure>
+      <figure><img loading="lazy" src="img/16_ascension_camp.png" alt=""><figcaption><b>Ascension Camp</b>Patrols, palisades and a way in</figcaption></figure>
+      <figure><img loading="lazy" src="img/17_rain_tube.png" alt=""><figcaption><b>The rain tube</b>Rain that climbs into the sky toward Leth</figcaption></figure>
+      <figure><img loading="lazy" src="img/18_leth_market.png" alt=""><figcaption><b>Chapter 3: Leth</b>The glass market</figcaption></figure>
+      <figure><img loading="lazy" src="img/quest_log.png" alt=""><figcaption><b>Quest log</b>In the pause menu</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2>Play the demo</h2>
+    <p class="lead">The demo covers the Prologue through Chapter 3: the story so far, its dungeons and side quests. It ends on a “Thanks for playing” card with a save.</p>
+    <div class="dl">
+      <div class="card"><h3>Windows</h3><p>64-bit · zip</p><a class="btn" href="https://github.com/StareIntoTheBeard/wyrmsworn_site/releases/latest/download/TheEmberofYsmeir-demo-windows.zip">Download for Windows</a></div>
+      <div class="card"><h3>Linux</h3><p>64-bit · tar.gz</p><a class="btn" href="https://github.com/StareIntoTheBeard/wyrmsworn_site/releases/latest/download/TheEmberofYsmeir-demo-linux.tar.gz">Download for Linux</a></div>
+      <div class="card"><h3>macOS</h3><p>Apple Silicon and Intel · coming soon</p><a class="btn alt" href="https://github.com/StareIntoTheBeard/wyrmsworn_site/releases">See releases</a></div>
+    </div>
+    <ul class="fine">
+      <li><b>Windows:</b> unzip, run <code>TheEmberofYsmeir.exe</code>. If SmartScreen warns, choose <i>More info</i>, then <i>Run anyway</i>; the build is unsigned.</li>
+      <li><b>Linux:</b> extract the archive and run <code>TheEmberofYsmeir</code> (needs SDL2 installed).</li>
+      <li><b>Mac:</b> builds are not published yet; they will appear on the releases page.</li>
+      <li><b>Controls:</b> arrow keys move, <kbd>Z</kbd> confirms, <kbd>X</kbd> cancels, <kbd>Enter</kbd> opens the menu.</li>
+      <li><b>Saves</b> live in your user data folder and are keyed by name, so they carry over to newer builds.</li>
+      <li>This is a work in progress and may have bugs or placeholder art.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Roadmap</h2>
+    <p class="lead">What's playable now, and what's coming.</p>
+    <table>
+      <tr><th>Now</th><th>Next</th></tr>
+      <tr><td style="color:var(--ink);font-weight:400;white-space:normal">Prologue, Chapters 1–3, several dungeons, a stealth section, towns, a world map, shops and equipment, quest log, reserve party, battle sounds and spell effects.</td>
+          <td style="color:var(--ink);font-weight:400;white-space:normal"><b style="color:var(--ember2)">Wyrmshift</b> (Kes's dragon form), Chapter 4 and the orchard, status effects, combos, masters and apprenticeships, fishing, camp banter, battle retry, New Game+.</td></tr>
+    </table>
+  </div>
+</section>
+
+<footer><div class="wrap">The Ember of Ysmeir is an original story, world and cast. Built with Spritemare (SDL2, zlib license).</div></footer>
+
+<div id="lb"><img alt=""><p></p></div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');
+  document.getElementById('shots').addEventListener('click',function(e){
+    var f=e.target.closest('figure'); if(!f) return;
+    im.src=f.querySelector('img').src; cap.textContent=f.querySelector('figcaption').textContent; lb.classList.add('on');
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+})();
+</script>
+</body>
+</html>
