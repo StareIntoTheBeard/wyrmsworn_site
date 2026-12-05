@@ -60,7 +60,6 @@ h3{margin:0 0 6px;font:700 17px system-ui,sans-serif;color:var(--ember2)}
 .dl .card p{margin:6px 0 18px}
 .fine{font:14px/1.6 system-ui,sans-serif;color:var(--mute);margin-top:26px}
 .fine li{margin-bottom:6px}
-.fine ol{margin:8px 0 4px 18px}
 kbd{background:#1c2c4d;border:1px solid #33487a;border-bottom-width:2px;border-radius:5px;padding:1px 7px;font:600 13px system-ui,sans-serif}
 table{border-collapse:collapse;width:100%;font:15px/1.5 system-ui,sans-serif}
 td,th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -195,14 +194,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font:14
     <ul class="fine">
       <li><b>Windows:</b> unzip, run <code>TheEmberofYsmeir.exe</code>. If SmartScreen warns, choose <i>More info</i>, then <i>Run anyway</i>; the build is unsigned.</li>
       <li><b>Linux:</b> extract the archive and run <code>TheEmberofYsmeir</code> (needs SDL2 installed).</li>
-      <li><b>Mac:</b> Apple Silicon (M1 and newer) only. Unzip and drag the app to Applications. The build is not notarized by Apple, so macOS Gatekeeper blocks it the first time. This is expected, and you only do it once:
-        <ol>
-          <li>Double-click the app. macOS says it can't be opened, or that it can't verify the developer. Click <i>Done</i> (or <i>Cancel</i>).</li>
-          <li><b>macOS 15 Sequoia and newer:</b> open <i>System Settings, then Privacy &amp; Security</i>, scroll to the Security section, and click <i>Open Anyway</i> next to the message about the app. Enter your password, then click <i>Open Anyway</i> again.</li>
-          <li><b>macOS 14 Sonoma and older:</b> right-click (or Control-click) the app, choose <i>Open</i>, then click <i>Open</i> in the dialog.</li>
-          <li><b>Still blocked?</b> Open Terminal and run <code>xattr -dr com.apple.quarantine /Applications/TheEmberofYsmeir.app</code> (adjust the path if you put it elsewhere), then open the app normally.</li>
-        </ol>
-      </li>
+      <li><b>Mac:</b> Apple Silicon (M1 and newer) only. Unzip and drag the app to Applications. The app is signed and notarized by Apple, so it opens like any other app.</li>
       <li><b>Controls:</b> arrow keys move, <kbd>Z</kbd> confirms, <kbd>X</kbd> cancels, <kbd>Enter</kbd> opens the menu.</li>
       <li><b>Saves</b> live in your user data folder and are keyed by name, so they carry over to newer builds.</li>
       <li>This is a work in progress and may have bugs or placeholder art.</li>
