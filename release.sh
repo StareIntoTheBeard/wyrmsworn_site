@@ -2,7 +2,8 @@
 # Release The Ember of Ysmeir: build the signed, notarized Mac app, upload it to GitHub Releases, and update the
 # update feeds (appcast/*.xml) that installed copies read about once a day. Pushes both site remotes.
 #
-#   bash release.sh                    # stable: Mac build -> stable feed, dev feed and the site's Download button
+#   bash release.sh                    # stable: Mac build -> stable feed and the site's Download button, then
+#                                      #   a dev build of the same version -> dev feed (NO_DEV=1 skips it)
 #   bash release.sh dev                # dev: Mac build -> dev feed only (copies built with --channel dev)
 #   LINUX=path/to.tar.gz bash release.sh [dev]   # also publish a Linux build (made on Linux: ./sm package --os linux
 #                                                # [--channel dev]); it must carry the same version/build
@@ -72,9 +73,9 @@ XML
   echo "    appcast/$out -> $url"
 }
 
-# dev releases go to the dev feeds; stable ones to both, so dev copies never fall behind
-feeds=("$FEED-mac-dev.xml")
-[ "$CHANNEL" = stable ] && feeds=("$FEED-mac.xml" "$FEED-mac-dev.xml")
+# each channel's feed serves that channel's build (a dev copy must get a dev build, or it would quietly turn
+# stable); a stable release then also publishes a dev build of the same version, so dev copies never fall behind
+feeds=("$FEED-mac$SUFFIX.xml")
 for f in "${feeds[@]}"; do feed "$f" mac "$ZIP"; done
 if [ -n "${LINUX:-}" ]; then
   for f in "${feeds[@]}"; do feed "${f/-mac/-linux}" linux "$LINUX"; done
@@ -90,3 +91,6 @@ git commit -q -m "The Ember of Ysmeir $ver (build $build), $CHANNEL" || true
 git push -q origin main
 git push -q polycule main
 echo "==> released $tag; pushed origin and polycule"
+if [ "$CHANNEL" = stable ] && [ -z "${NO_DEV:-}" ]; then          # DEV_ZIP / DEV_LINUX: prebuilt dev archives
+  ZIP="${DEV_ZIP:-}" LINUX="${DEV_LINUX:-}" bash "$SITE/release.sh" dev
+fi
