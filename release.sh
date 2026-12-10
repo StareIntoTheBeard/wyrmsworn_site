@@ -8,6 +8,8 @@
 #   LINUX=path/to.tar.gz bash release.sh [dev]   # also publish a Linux build (made on Linux: ./sm package --os linux
 #                                                # [--channel dev]); it must carry the same version/build
 #   ZIP=path/to-mac.zip bash release.sh [dev]    # publish an already-built Mac zip instead of building one
+#   bash release.sh dmg                # just remake the site's Mac download (builds/*-mac.dmg) from the latest stable zip
+#                                      #   and push it; a stable release does this too. The in-app updater keeps using the zip.
 #
 # Before releasing, raise "version" and "build" in game.updates in game.ir.json. The build number must go up
 # every release, across both channels: it's what installed copies compare.
@@ -16,11 +18,36 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 SITE="$PWD"
+NAME=TheEmberofYsmeir
+
+make_dmg() {   # make_dmg <mac.zip> <out.dmg>: the signed, notarized app beside an Applications shortcut to drag it onto
+  local zip=$1 out=$2 t id
+  t=$(mktemp -d)
+  ditto -x -k "$zip" "$t/src"
+  mkdir "$t/dmg"
+  ditto "$t"/src/*.app "$t/dmg/$(basename "$t"/src/*.app)"
+  ln -s /Applications "$t/dmg/Applications"
+  rm -f "$out"
+  hdiutil create -quiet -volname "The Ember of Ysmeir" -srcfolder "$t/dmg" -ov -format UDZO "$out"
+  id="${SM_MAC_SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application:[^"]*\)".*/\1/p' | head -1)}"
+  codesign --force --sign "$id" --timestamp "$out"
+  xcrun notarytool submit "$out" --keychain-profile spritemare-notary --wait >/dev/null
+  xcrun stapler staple "$out" >/dev/null
+  rm -rf "$t"
+}
+
+if [ "${1:-}" = dmg ]; then
+  make_dmg "${ZIP:-$SITE/builds/$NAME-mac.zip}" "$SITE/builds/$NAME-mac.dmg"
+  git -C "$SITE" rm -q --cached -f builds/$NAME-mac.zip 2>/dev/null || true; rm -f "$SITE/builds/$NAME-mac.zip"
+  git -C "$SITE" add builds/$NAME-mac.dmg index.html release.sh
+  git -C "$SITE" commit -q -m "Mac download is a disk image with an Applications shortcut" || true
+  git -C "$SITE" push -q origin main; git -C "$SITE" push -q polycule main
+  echo "==> pushed builds/$NAME-mac.dmg"; exit 0
+fi
 CHANNEL="${1:-stable}"
 GAME="${GAME:-$HOME/Projects/wyrmsworn}"
 REPO="${REPO:-polycule-games/get-wyrmsworn}"
 SPARKLE="${SPARKLE:-$HOME/Library/Caches/Spritemare/Sparkle-2.10.1}"
-NAME=TheEmberofYsmeir
 FEED=ysmeir
 case "$CHANNEL" in stable) SUFFIX="" ;; dev) SUFFIX="-dev" ;; *) echo "channel: stable or dev" >&2; exit 2 ;; esac
 
@@ -84,10 +111,10 @@ fi
 
 cd "$SITE"
 if [ "$CHANNEL" = stable ]; then                 # the site's Download buttons serve the stable builds
-  cp "$ZIP" "builds/$NAME-mac.zip"
+  make_dmg "$ZIP" "builds/$NAME-mac.dmg"; git rm -q --cached -f "builds/$NAME-mac.zip" 2>/dev/null || true; rm -f "builds/$NAME-mac.zip"
   [ -n "${LINUX:-}" ] && cp "$LINUX" "builds/$NAME-linux.tar.gz"
 fi
-git add appcast builds/*.zip builds/*.tar.gz release.sh
+git add appcast builds/*.dmg builds/*.tar.gz release.sh
 git commit -q -m "The Ember of Ysmeir $ver (build $build), $CHANNEL" || true
 git push -q origin main
 git push -q polycule main
