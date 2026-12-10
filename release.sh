@@ -32,6 +32,9 @@ if [ -z "${ZIP:-}" ]; then
   ZIP="$GAME/build/dist/mac/$NAME-mac$SUFFIX.zip"
 fi
 [ -f "$ZIP" ] || { echo "no Mac zip at $ZIP" >&2; exit 1; }
+STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT          # release assets carry their proper names
+cp "$ZIP" "$STAGE/$NAME-mac$SUFFIX.zip"; ZIP="$STAGE/$NAME-mac$SUFFIX.zip"
+if [ -n "${LINUX:-}" ]; then cp "$LINUX" "$STAGE/$NAME-linux$SUFFIX.tar.gz"; LINUX="$STAGE/$NAME-linux$SUFFIX.tar.gz"; fi
 
 tag="v$ver-b$build$SUFFIX"
 assets=("$ZIP")
@@ -41,7 +44,7 @@ if gh release view "$tag" -R "$REPO" >/dev/null 2>&1; then
 else
   pre=(); [ "$CHANNEL" = dev ] && pre=(--prerelease)
   gh release create "$tag" "${assets[@]}" -R "$REPO" --title "The Ember of Ysmeir $ver ($CHANNEL, build $build)" \
-    --notes "The Ember of Ysmeir $ver, build $build ($CHANNEL channel)." "${pre[@]}"
+    --notes "The Ember of Ysmeir $ver, build $build ($CHANNEL channel)." ${pre[@]+"${pre[@]}"}
 fi
 
 feed() {  # feed <file> <os> <archive>: a one-item Sparkle appcast pointing at the release asset
