@@ -27,6 +27,7 @@ case "$CHANNEL" in stable) SUFFIX="" ;; dev) SUFFIX="-dev" ;; *) echo "channel: 
 ver=$(python3 -c "import json;print(json.load(open('$GAME/game.ir.json'))['game']['updates']['version'])")
 build=$(python3 -c "import json;print(json.load(open('$GAME/game.ir.json'))['game']['updates']['build'])")
 echo "==> The Ember of Ysmeir $ver (build $build), $CHANNEL channel"
+shown="$ver"; [ "$CHANNEL" = dev ] && shown="$ver (dev)"     # matches the dev app's own version string
 
 if [ -z "${ZIP:-}" ]; then
   ( cd "$GAME" && ./sm package --os mac --notarize --channel "$CHANNEL" -q >/dev/null )
@@ -61,10 +62,10 @@ feed() {  # feed <file> <os> <archive>: a one-item Sparkle appcast pointing at t
   <channel>
     <title>The Ember of Ysmeir ($os, $CHANNEL)</title>
     <item>
-      <title>Version $ver</title>
+      <title>Version $shown</title>
       <pubDate>$(LC_ALL=C date -u "+%a, %d %b %Y %H:%M:%S +0000")</pubDate>
       <sparkle:version>$build</sparkle:version>
-      <sparkle:shortVersionString>$ver</sparkle:shortVersionString>$min
+      <sparkle:shortVersionString>$shown</sparkle:shortVersionString>$min
       <enclosure url="$url" type="application/octet-stream" $sig/>
     </item>
   </channel>
