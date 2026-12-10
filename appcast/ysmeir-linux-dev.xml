@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>The Ember of Ysmeir (linux, dev)</title>
+    <item>
+      <title>Version 1.1.4 (dev)</title>
+      <pubDate>Thu, 10 Dec 2026 08:12:53 +0000</pubDate>
+      <sparkle:version>16</sparkle:version>
+      <sparkle:shortVersionString>1.1.4 (dev)</sparkle:shortVersionString>
+      <enclosure url="https://github.com/polycule-games/get-wyrmsworn/releases/download/v1.1.4-b16-dev/TheEmberofYsmeir-linux-dev.tar.gz" type="application/octet-stream" sparkle:edSignature="SfAnjFMMNpv+RlKDtOeJUMGnWcgadvXruLpH7sOk4y4XT4ZipjzcD/+bemaS5mJ0XGgBm6bmz+2UK0kIuKO4Bg==" length="48724757"/>
+    </item>
+  </channel>
+</rss>
