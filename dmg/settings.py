@@ -1,0 +1,21 @@
+# dmgbuild settings: bash release.sh passes -D app=<path to the .app>
+import os
+app = defines["app"]
+here = os.path.dirname(os.path.abspath(defines.get("settings_dir", ".")))
+appname = os.path.basename(app)
+format = "UDZO"
+files = [app]
+symlinks = {"Applications": "/Applications"}
+background = os.path.join(defines["dmg_dir"], "background.png")
+window_rect = ((200, 120), (660, 412))
+default_view = "icon-view"
+show_icon_preview = False
+show_status_bar = False
+show_tab_view = False
+show_toolbar = False
+show_pathbar = False
+show_sidebar = False
+icon_size = 128
+text_size = 13
+arrange_by = None
+icon_locations = {appname: (180, 175), "Applications": (480, 175)}

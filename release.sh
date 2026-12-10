@@ -20,15 +20,15 @@ cd "$(dirname "$0")"
 SITE="$PWD"
 NAME=TheEmberofYsmeir
 
-make_dmg() {   # make_dmg <mac.zip> <out.dmg>: the signed, notarized app beside an Applications shortcut to drag it onto
-  local zip=$1 out=$2 t id
+make_dmg() {   # make_dmg <mac.zip> <out.dmg>: the signed, notarized app beside an Applications shortcut, on a background
+  local zip=$1 out=$2 t id app py="$HOME/.cache/dmgbuild-venv/bin"
+  if [ ! -x "$py/dmgbuild" ]; then python3 -m venv "$HOME/.cache/dmgbuild-venv" && "$py/pip" install -q dmgbuild pillow; fi
+  [ -f "$SITE/dmg/background@2x.png" ] || "$py/python" "$SITE/dmg/make_background.py"
   t=$(mktemp -d)
   ditto -x -k "$zip" "$t/src"
-  mkdir "$t/dmg"
-  ditto "$t"/src/*.app "$t/dmg/$(basename "$t"/src/*.app)"
-  ln -s /Applications "$t/dmg/Applications"
+  app=$(echo "$t"/src/*.app)
   rm -f "$out"
-  hdiutil create -quiet -volname "The Ember of Ysmeir" -srcfolder "$t/dmg" -ov -format UDZO "$out"
+  "$py/dmgbuild" -s "$SITE/dmg/settings.py" -D app="$app" -D dmg_dir="$SITE/dmg" "The Ember of Ysmeir" "$out"
   id="${SM_MAC_SIGN_IDENTITY:-$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application:[^"]*\)".*/\1/p' | head -1)}"
   codesign --force --sign "$id" --timestamp "$out"
   xcrun notarytool submit "$out" --keychain-profile spritemare-notary --wait >/dev/null
@@ -39,7 +39,7 @@ make_dmg() {   # make_dmg <mac.zip> <out.dmg>: the signed, notarized app beside 
 if [ "${1:-}" = dmg ]; then
   make_dmg "${ZIP:-$SITE/builds/$NAME-mac.zip}" "$SITE/builds/$NAME-mac.dmg"
   git -C "$SITE" rm -q --cached -f builds/$NAME-mac.zip 2>/dev/null || true; rm -f "$SITE/builds/$NAME-mac.zip"
-  git -C "$SITE" add builds/$NAME-mac.dmg index.html release.sh
+  git -C "$SITE" add builds/$NAME-mac.dmg index.html release.sh dmg
   git -C "$SITE" commit -q -m "Mac download is a disk image with an Applications shortcut" || true
   git -C "$SITE" push -q origin main; git -C "$SITE" push -q polycule main
   echo "==> pushed builds/$NAME-mac.dmg"; exit 0
@@ -114,7 +114,7 @@ if [ "$CHANNEL" = stable ]; then                 # the site's Download buttons s
   make_dmg "$ZIP" "builds/$NAME-mac.dmg"; git rm -q --cached -f "builds/$NAME-mac.zip" 2>/dev/null || true; rm -f "builds/$NAME-mac.zip"
   [ -n "${LINUX:-}" ] && cp "$LINUX" "builds/$NAME-linux.tar.gz"
 fi
-git add appcast builds/*.dmg builds/*.tar.gz release.sh
+git add appcast builds/*.dmg builds/*.tar.gz release.sh dmg
 git commit -q -m "The Ember of Ysmeir $ver (build $build), $CHANNEL" || true
 git push -q origin main
 git push -q polycule main
