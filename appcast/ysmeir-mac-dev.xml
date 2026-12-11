@@ -4,11 +4,11 @@
     <title>The Ember of Ysmeir (mac, dev)</title>
     <item>
       <title>Version 1.1.4 (dev)</title>
-      <pubDate>Fri, 11 Dec 2026 22:50:55 +0000</pubDate>
+      <pubDate>Fri, 11 Dec 2026 23:15:08 +0000</pubDate>
       <sparkle:version>21</sparkle:version>
       <sparkle:shortVersionString>1.1.4 (dev)</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>10.13</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/polycule-games/get-wyrmsworn/releases/download/v1.1.4-b21-dev/TheEmberofYsmeir-mac-dev.zip" type="application/octet-stream" sparkle:edSignature="C5gAAgwYcpQKU1uvbgrEeZQfjc0mQsKj4Kfn9etIaJ0Jhf7E3RzFqs4Ptz/ZAYRHUhPic5npxRiVoHf776Q1Ag==" length="52807667"/>
+      <enclosure url="https://github.com/polycule-games/get-wyrmsworn/releases/download/v1.1.4-b21-dev/TheEmberofYsmeir-mac-dev.zip" type="application/octet-stream" sparkle:edSignature="EQdMt0P7o2hELwkDDnBkleOaR5xtN0+i+DJv61/H67p68HvpSSPbGBl0kZ6Z82JQPA36H0PUxsrJF3d392MIBg==" length="52811594"/>
     </item>
   </channel>
 </rss>
