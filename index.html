@@ -138,8 +138,11 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font:14
       <div class="card"><h3>Pre-rendered look</h3><p>Characters and enemies are small 3D models rendered to sprites the way late-90s RPGs did it. Painted 32×32 tiles blend terrains, animate water and rain, and put canopies over your head.</p></div>
     </div>
 
-    <h3 style="margin-top:48px">The engine: Spritemare</h3>
-    <p style="max-width:760px">The game runs on <b>Spritemare</b>, an engine built to make games for the <b>Sega Dreamcast</b> and <b>PlayStation 3</b>, with a fast desktop build for development and for the demos here. The whole game is plain, diff-friendly data that a command-line tool checks and builds in seconds.</p>
+    <div style="display:flex;align-items:center;gap:20px;margin-top:48px;flex-wrap:wrap">
+      <a href="https://spritemare.dev" aria-label="Spritemare"><img src="img/spritemare-logo.png" alt="Spritemare logo" width="96" height="96" style="border-radius:14px;image-rendering:pixelated;display:block"></a>
+      <h3 style="margin:0">The engine: <a href="https://spritemare.dev" style="color:inherit">Spritemare</a></h3>
+    </div>
+    <p style="max-width:760px">The game runs on <a href="https://spritemare.dev"><b>Spritemare</b></a>, an engine built to make games for the <b>Sega Dreamcast</b> and <b>PlayStation 3</b>, with a fast desktop build for development and for the demos here. The whole game is plain, diff-friendly data that a command-line tool checks and builds in seconds. <a href="https://spritemare.dev">Learn more at spritemare.dev</a>.</p>
     <div class="grid" style="margin-top:20px">
       <div class="card"><h3>Data-driven</h3><p>Scenes, entities and flags live in JSON. Items, enemies, skills, party and encounters are tables. Maps are ASCII art. Cutscenes and dialogue are written like screenplays in a small scripting language that compiles to bytecode.</p></div>
       <div class="card"><h3>Small, portable C99</h3><p>A genre-neutral core (scenes, scripting VM, tilemaps, UI) sits on a thin hardware layer for graphics, audio, input, storage and memory. Game code uses fixed memory arenas, with no heap allocation after startup.</p></div>
@@ -216,7 +219,7 @@ footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font:14
   </div>
 </section>
 
-<footer><div class="wrap">The Ember of Ysmeir is an original story, world and cast. Built with Spritemare (SDL2, zlib license).</div></footer>
+<footer><div class="wrap">The Ember of Ysmeir is an original story, world and cast. Built with <a href="https://spritemare.dev">Spritemare</a> (SDL2, zlib license).</div></footer>
 
 <div id="lb"><img alt=""><p></p></div>
 <script>
