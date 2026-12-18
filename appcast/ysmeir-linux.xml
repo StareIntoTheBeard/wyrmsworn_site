@@ -3,11 +3,11 @@
   <channel>
     <title>The Ember of Ysmeir (linux, stable)</title>
     <item>
-      <title>Version 1.1.20</title>
-      <pubDate>Fri, 18 Dec 2026 01:42:37 +0000</pubDate>
-      <sparkle:version>48</sparkle:version>
-      <sparkle:shortVersionString>1.1.20</sparkle:shortVersionString>
-      <enclosure url="https://github.com/polycule-games/get-wyrmsworn/releases/download/v1.1.20-b48/TheEmberofYsmeir-linux.tar.gz" type="application/octet-stream" sparkle:edSignature="N79esxtNUDg3Z0izi6yBMx8HBk3p98mDknyPf/wd048tn9ENIRi1DKEJkmvQWMbmicbpktB2mo0eGJRDHeGeDA==" length="60770943"/>
+      <title>Version 1.1.21</title>
+      <pubDate>Fri, 18 Dec 2026 06:07:07 +0000</pubDate>
+      <sparkle:version>49</sparkle:version>
+      <sparkle:shortVersionString>1.1.21</sparkle:shortVersionString>
+      <enclosure url="https://github.com/polycule-games/get-wyrmsworn/releases/download/v1.1.21-b49/TheEmberofYsmeir-linux.tar.gz" type="application/octet-stream" sparkle:edSignature="E93ygGrTq1/D5nweCyi3l16m6QjvGH3tW25uCJUvP/qH9MBN0odt9rLuD++yENYpr83g8XaF1yYpp3Hd/IZXCw==" length="60806718"/>
     </item>
   </channel>
 </rss>
